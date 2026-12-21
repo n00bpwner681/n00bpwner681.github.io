@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLARIX MODS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>#</text></svg>" />
+</head>
+<body>
+  <!-- Maintenance overlay -->
+  <div id="maintenance-screen" class="maintenance-screen" style="display:none;">
+    <pre class="ascii-box" id="maintenance-ascii">
++======================================+
+|                                      |
+|          SITE UNDER MAINTENANCE      |
+|                                      |
++======================================+
+    </pre>
+    <p id="maintenance-msg" class="maintenance-msg"></p>
+    <p class="maintenance-hint">Admin? <button id="maint-login-btn" class="link-btn">Sign in</button></p>
+  </div>
+
+  <!-- Announcement banner -->
+  <div id="announcement-banner" class="announcement-banner" style="display:none;">
+    <span id="announcement-text"></span>
+    <button id="announcement-close" class="link-btn" title="Dismiss">[x]</button>
+  </div>
+
+  <div id="app" class="app">
+    <!-- Header -->
+    <header class="header">
+      <pre class="logo-ascii">
+ ____  _____  _       _    ____  _____  __  __
+/ ___|| ____|| |     / \  |  _ \|_   _| \ \/ /
+\___ \|  _|  | |    / _ \ | |_) | | |    \  / 
+ ___) | |___ | |___/ ___ \|  _ &lt;  | |    /  \ 
+|____/|_____||_____/_/   \_\_| \_\ |_|   /_/\_\
+      </pre>
+      <div class="header-bar">
+        <nav class="nav">
+          <a href="#mods" class="nav-item">[ mods ]</a>
+          <a href="#about" class="nav-item">[ about ]</a>
+          <button id="upload-btn" class="nav-item" style="display:none;">[ upload ]</button>
+          <button id="admin-btn" class="nav-item" style="display:none;">[ admin ]</button>
+        </nav>
+        <div class="auth-area">
+          <button id="login-btn" class="nav-item">[ sign in ]</button>
+          <button id="signup-btn" class="nav-item">[ create account ]</button>
+          <div id="user-area" style="display:none;">
+            <span id="user-label" class="user-label"></span>
+            <button id="logout-btn" class="nav-item">[ sign out ]</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <pre class="hero-ascii">
++----------------------------------------------------------+
+|  curated mods  ·  admin-only uploads  ·  no clutter      |
++----------------------------------------------------------+
+      </pre>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-mods">0</div>
+          <div class="stat-label">mods</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-downloads">0</div>
+          <div class="stat-label">downloads</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-users">0</div>
+          <div class="stat-label">members</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mods -->
+    <section class="section" id="mods">
+      <div class="section-title">
+        <span>// MOD LIBRARY</span>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" class="input" placeholder="search mods..." />
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">all</button>
+          <button class="filter-btn" data-filter="gameplay">gameplay</button>
+          <button class="filter-btn" data-filter="visual">visual</button>
+          <button class="filter-btn" data-filter="audio">audio</button>
+          <button class="filter-btn" data-filter="utility">utility</button>
+        </div>
+        <select id="sort-select" class="input select">
+          <option value="newest">newest</option>
+          <option value="popular">most downloaded</option>
+          <option value="name">name a-z</option>
+        </select>
+      </div>
+
+      <div id="mods-list" class="mods-list"></div>
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <pre>
+  ( no mods found )
+        </pre>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="section-title">
+        <span>// ABOUT</span>
+      </div>
+      <div class="about-block">
+        <pre class="about-ascii">
++---------------------------+
+|  SOLARIX MODS             |
+|  ---------------------    |
+|  clean library            |
+|  admin-curated uploads    |
+|  no spam, no clutter      |
++---------------------------+
+        </pre>
+        <p>Only the site owner can publish mods. Everyone else browses and downloads.</p>
+        <p>First account created becomes Admin.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <pre>----------------------------------------------------------
+ solarix mods  ·  2026  ·  ascii edition
+----------------------------------------------------------</pre>
+    </footer>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="auth-title">SIGN IN</span>
+        <button class="link-btn modal-close" data-close="auth-modal">[x]</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab active" data-tab="login">sign in</button>
+        <button class="tab" data-tab="signup">create account</button>
+      </div>
+      <form id="login-form">
+        <label>email</label>
+        <input type="email" id="login-email" class="input" required />
+        <label>password</label>
+        <input type="password" id="login-password" class="input" required minlength="6" />
+        <button type="submit" class="btn">[ sign in ]</button>
+      </form>
+      <form id="signup-form" style="display:none;">
+        <label>display name</label>
+        <input type="text" id="signup-name" class="input" required maxlength="24" />
+        <label>email</label>
+        <input type="email" id="signup-email" class="input" required />
+        <label>password</label>
+        <input type="password" id="signup-password" class="input" required minlength="6" />
+        <button type="submit" class="btn">[ create account ]</button>
+        <p class="hint">first account becomes admin</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div id="upload-modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>UPLOAD MOD</span>
+        <button class="link-btn modal-close" data-close="upload-modal">[x]</button>
+      </div>
+      <form id="upload-form">
+        <label>name</label>
+        <input type="text" id="mod-name" class="input" required maxlength="60" />
+        <label>category</label>
+        <select id="mod-category" class="input select">
+          <option value="gameplay">gameplay</option>
+          <option value="visual">visual</option>
+          <option value="audio">audio</option>
+          <option value="utility">utility</option>
+        </select>
+        <label>description</label>
+        <textarea id="mod-desc" class="input" rows="3" required maxlength="400"></textarea>
+        <label>tags (comma separated)</label>
+        <input type="text" id="mod-tags" class="input" placeholder="fps, lighting, qol" />
+        <label>file</label>
+        <input type="file" id="mod-file" class="input" accept=".zip,.rar,.7z,.pak,.mod,.dll,.json,.txt" />
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="upload-modal">[ cancel ]</button>
+          <button type="submit" class="btn btn-primary">[ publish ]</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="detail-title">MOD</span>
+        <button class="link-btn modal-close" data-close="detail-modal">[x]</button>
+      </div>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-modal" class="modal" style="display:none;">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <span>ADMIN DASHBOARD</span>
+        <button class="link-btn modal-close" data-close="admin-modal">[x]</button>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-title">// MAINTENANCE MODE</div>
+        <label class="check-label">
+          <input type="checkbox" id="maint-toggle" />
+          lock site (show maintenance page to non-admins)
+        </label>
+        <label>custom message</label>
+        <textarea id="maint-message" class="input" rows="3" placeholder="We'll be back soon..."></textarea>
+        <button id="save-maint" class="btn btn-primary">[ save maintenance ]</button>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-title">// GLOBAL ANNOUNCEMENT</div>
+        <label>banner text (leave empty to clear)</label>
+        <input type="text" id="announce-text" class="input" placeholder="Server restart at 22:00 UTC" maxlength="200" />
+        <button id="save-announce" class="btn btn-primary">[ post announcement ]</button>
+        <button id="clear-announce" class="btn">[ clear ]</button>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-title">// MODS</div>
+        <div id="admin-mods-list" class="admin-mods-list"></div>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-title">// STATS</div>
+        <pre id="admin-stats" class="admin-stats"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
